@@ -1,6 +1,6 @@
 {
-  "name": "ThanvasuCafe_StaffOrder",
-  "short_name": "ThanvasuCafe_StaffOrder",
+  "name": "app_staff_order_khaothong_hill",
+  "short_name": "app_staff_order_khaothong_hill",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0175C2",

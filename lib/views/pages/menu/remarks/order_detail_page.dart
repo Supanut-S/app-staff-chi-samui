@@ -1,13 +1,13 @@
-import 'package:ThanvasuCafe_StaffOrder/services/menu_order.dart';
+import 'package:app_staff_order_khaothong_hill/services/menu_order.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/models/menu_detail_models.dart';
-import 'package:ThanvasuCafe_StaffOrder/models/menu_order_models.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/appbar/appbar_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/checkbox_button_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/custom_elevated_button_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/quantity_button_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/models/menu_detail_models.dart';
+import 'package:app_staff_order_khaothong_hill/models/menu_order_models.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/appbar/appbar_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/checkbox_button_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/custom_elevated_button_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/quantity_button_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 
 class OrderDetailPage extends StatefulWidget {
   final MenuItem item;
@@ -173,11 +173,12 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
     }
     canAddToCart = allRequiredOptionsSelected;
     return Scaffold(
-        appBar: CustomAppBar(),
+        appBar: const CustomAppBar(),
         body: isLoading
-            ? Center(child: CircularProgressIndicator())
+            ? const Center(
+                child: CircularProgressIndicator(color: AppColors.navi))
             : Padding(
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   children: <Widget>[
                     Expanded(
@@ -208,10 +209,11 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                               ),
                             ),
                             Padding(
-                              padding: EdgeInsets.only(top: 10, bottom: 10),
+                              padding:
+                                  const EdgeInsets.only(top: 10, bottom: 10),
                               child: Text(
                                 widget.item.name,
-                                style: TextStyle(
+                                style: const TextStyle(
                                     fontSize: 24.0,
                                     fontWeight: FontWeight.w400,
                                     color: Colors.black),
@@ -220,18 +222,15 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                             if (widget.showOptions)
                               Container(
                                 decoration: BoxDecoration(
-                                    color:
-                                        ThanvasuCafe_StaffOrderColors.darkRed,
+                                    color: AppColors.navi,
                                     border: Border.all(
-                                        color: ThanvasuCafe_StaffOrderColors
-                                            .darkRed,
-                                        width: 0.2),
+                                        color: AppColors.navi, width: 0.2),
                                     borderRadius: BorderRadius.circular(10)),
                                 child: Padding(
                                   padding: const EdgeInsets.all(8),
                                   child: Text(
                                     'select'.tr,
-                                    style: TextStyle(color: Colors.white),
+                                    style: const TextStyle(color: Colors.white),
                                   ),
                                 ),
                               ),
@@ -265,21 +264,21 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                             TextField(
                               controller: remarksController,
                               decoration: InputDecoration(
-                                contentPadding: EdgeInsets.symmetric(
+                                contentPadding: const EdgeInsets.symmetric(
                                     vertical: 8.0, horizontal: 10.0),
                                 hintText: 'note'.tr,
                                 border: OutlineInputBorder(
-                                  borderSide: BorderSide(
+                                  borderSide: const BorderSide(
                                       color: Colors.grey, width: 0.5),
                                   borderRadius: BorderRadius.circular(10.0),
                                 ),
                                 enabledBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
+                                  borderSide: const BorderSide(
                                       color: Colors.grey, width: 0.5),
                                   borderRadius: BorderRadius.circular(10.0),
                                 ),
                                 focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(width: 0.5),
+                                  borderSide: const BorderSide(width: 0.5),
                                   borderRadius: BorderRadius.circular(10.0),
                                 ),
                               ),
@@ -289,7 +288,7 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.only(top: 20),
+                      padding: const EdgeInsets.only(top: 20),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -321,10 +320,10 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                                         },
                                         iconColor: Colors.black,
                                       ),
-                                      SizedBox(width: 10),
+                                      const SizedBox(width: 10),
                                       Text('$quantity',
-                                          style: TextStyle(fontSize: 30)),
-                                      SizedBox(width: 10),
+                                          style: const TextStyle(fontSize: 30)),
+                                      const SizedBox(width: 10),
                                       QuantityButton(
                                         icon: Icons.add,
                                         iconSize: 30.0,
@@ -357,9 +356,8 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                               onPressed: canAddToCart
                                   ? onAddToCartPressed
                                   : onAddToCartDisabled,
-                              backgroundColor: canAddToCart
-                                  ? ThanvasuCafe_StaffOrderColors.darkRed
-                                  : Colors.grey,
+                              backgroundColor:
+                                  canAddToCart ? AppColors.peach : Colors.grey,
                               textColor: Colors.white,
                             ),
                           ),

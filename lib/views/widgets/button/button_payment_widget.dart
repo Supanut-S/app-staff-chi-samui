@@ -1,4 +1,4 @@
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 import 'package:flutter/material.dart';
 
 class PaymentMethodWidget extends StatelessWidget {
@@ -25,13 +25,13 @@ class PaymentMethodWidget extends StatelessWidget {
 
   Color _getBackgroundColor() {
     if (tableCountOrder == 0) {
-      return isSelected ? ThanvasuCafe_StaffOrderColors.darkRed : Colors.white;
+      return isSelected ? AppColors.darkRed : Colors.white;
     }
 
     if (tableCountOrder! > 0 && tablePrintBill == 3) {
-      return Colors.red;
+      return AppColors.darkRed;
     } else if (tableCountOrder! > 0 && tablePrintBill == 2) {
-      return ThanvasuCafe_StaffOrderColors.blue.shade100;
+      return AppColors.blue.shade100;
     } else if (tableCountOrder! > 0 && tablePrintBill == 1) {
       return Colors.orange;
     } else if (tableCountOrder! > 0) {
@@ -44,7 +44,7 @@ class PaymentMethodWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: EdgeInsets.all(8),
+      margin: const EdgeInsets.all(8),
       color: _getBackgroundColor(),
       child: InkWell(
         onTap: onTap,
@@ -97,7 +97,7 @@ class PaymentMethodWidget extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14.0,
-                      color: isSelected ? Colors.white : null,
+                      color: (tableCountOrder ?? 0) > 0 ? Colors.white : null,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

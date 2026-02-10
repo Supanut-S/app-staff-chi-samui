@@ -1,7 +1,7 @@
-import 'package:ThanvasuCafe_StaffOrder/models/menu_detail_models.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/order_service.dart';
+import 'package:app_staff_order_khaothong_hill/models/menu_detail_models.dart';
+import 'package:app_staff_order_khaothong_hill/services/order_service.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/models/menu_order_models.dart';
+import 'package:app_staff_order_khaothong_hill/models/menu_order_models.dart';
 
 class PurchaseController extends GetxController {
   var cartItems = <MenuItem>[].obs;

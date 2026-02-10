@@ -1,4 +1,4 @@
-import 'package:ThanvasuCafe_StaffOrder/utils/price_formatter.dart';
+import 'package:app_staff_order_khaothong_hill/utils/price_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

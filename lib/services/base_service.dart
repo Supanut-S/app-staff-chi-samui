@@ -1,4 +1,4 @@
-// import 'package:ThanvasuCafe_StaffOrder/config/config.dart';
+// import 'package:app_staff_order_khaothong_hill/config/config.dart';
 // import 'package:get/get.dart';
 // import 'package:get_storage/get_storage.dart';
 
@@ -20,7 +20,7 @@
 //   }
 // }
 
-import 'package:ThanvasuCafe_StaffOrder/config/config.dart';
+import 'package:app_staff_order_khaothong_hill/config/config.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 

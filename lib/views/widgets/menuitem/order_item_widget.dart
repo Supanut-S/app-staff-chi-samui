@@ -1,7 +1,7 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/cart_order_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/cart_order_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/utils/price_formatter.dart';
+import 'package:app_staff_order_khaothong_hill/utils/price_formatter.dart';
 
 class OrderItem extends StatelessWidget {
   final String imagePath;

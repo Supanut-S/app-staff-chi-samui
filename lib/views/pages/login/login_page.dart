@@ -1,11 +1,11 @@
 import 'dart:ui';
 
-import 'package:ThanvasuCafe_StaffOrder/controllers/login_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/language_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/menu_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/themes/styles/app_theme.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/popups/api_url_dialog.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/login_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/language_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/menu_controller.dart';
+import 'package:app_staff_order_khaothong_hill/views/themes/styles/app_theme.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/popups/api_url_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -48,7 +48,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ThanvasuCafe_StaffOrderColors.light.shade50,
+      backgroundColor: AppColors.light.shade50,
       body: Stack(
         children: [
           SingleChildScrollView(
@@ -189,8 +189,7 @@ class _LoginPageState extends State<LoginPage> {
                                   style: const TextStyle(color: Colors.white),
                                 ),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: ThanvasuCafe_StaffOrderColors
-                                      .blue.shade50,
+                                  backgroundColor: AppColors.blue.shade50,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(10),
                                   ),
@@ -200,7 +199,8 @@ class _LoginPageState extends State<LoginPage> {
                                   if (success) {
                                     Get.dialog(
                                       const Center(
-                                        child: CircularProgressIndicator(),
+                                        child: CircularProgressIndicator(
+                                            color: AppColors.navi),
                                       ),
                                       barrierDismissible: false,
                                     );
@@ -255,21 +255,19 @@ class _LoginPageState extends State<LoginPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.language,
-                              color: ThanvasuCafe_StaffOrderColors.blue.shade50,
-                              size: 20),
+                              color: AppColors.blue.shade50, size: 20),
                           const SizedBox(width: 6),
                           Text(
                             languageController.isThaiLanguage() ? 'TH' : 'EN',
                             style: TextStyle(
-                              color: ThanvasuCafe_StaffOrderColors.blue.shade50,
+                              color: AppColors.blue.shade50,
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           const SizedBox(width: 4),
                           Icon(Icons.arrow_drop_down,
-                              color: ThanvasuCafe_StaffOrderColors.blue.shade50,
-                              size: 18),
+                              color: AppColors.blue.shade50, size: 18),
                         ],
                       ),
                     ),

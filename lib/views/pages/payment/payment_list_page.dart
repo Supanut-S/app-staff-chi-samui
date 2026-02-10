@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/item_list_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/pages/purchase/detail/purchase_detail_page.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/card/payment_card_widget.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/item_list_controller.dart';
+import 'package:app_staff_order_khaothong_hill/views/pages/purchase/detail/purchase_detail_page.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/card/payment_card_widget.dart';
 
 class PaymentPageList extends StatelessWidget {
   final ItemlistController itemlistController = Get.put(ItemlistController());

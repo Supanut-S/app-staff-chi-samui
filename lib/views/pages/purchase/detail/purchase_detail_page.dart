@@ -1,18 +1,19 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/cart_order_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/config_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/item_list_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/order_status_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/product_menu_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/cart_order_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/config_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/item_list_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/order_status_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/product_menu_controller.dart';
 
-import 'package:ThanvasuCafe_StaffOrder/utils/price_formatter.dart';
+import 'package:app_staff_order_khaothong_hill/utils/price_formatter.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/purchase_detail_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/purchase_detail_controller.dart';
 import 'package:intl/intl.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/appbar/appbar_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/custom_elevated_button_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/card/summary_item_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/menuitem/order_item_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/appbar/appbar_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/custom_elevated_button_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/card/summary_item_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/menuitem/order_item_widget.dart';
 
 class PurchaseDetailPage extends StatelessWidget {
   final String orderNo;
@@ -53,7 +54,7 @@ class PurchaseDetailPage extends StatelessWidget {
       body: Obx(() {
         if (purchaseController.isLoading.value) {
           return const Center(
-            child: CircularProgressIndicator(),
+            child: CircularProgressIndicator(color: AppColors.navi),
           );
         } else {
           return Column(

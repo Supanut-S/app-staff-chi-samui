@@ -1,11 +1,12 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/language_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/language_controller.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/product_menu_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/models/menu_order_models.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/menuitem/menu_order_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/search/search_widgets.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/tabbar/custom_tabbar_widget.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/product_menu_controller.dart';
+import 'package:app_staff_order_khaothong_hill/models/menu_order_models.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/menuitem/menu_order_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/search/search_widgets.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/tabbar/custom_tabbar_widget.dart';
 
 class MenuOrderPage extends StatelessWidget {
   final LanguageController languageController = Get.find<LanguageController>();
@@ -54,7 +55,8 @@ class MenuOrderPage extends StatelessWidget {
                       child: Obx(() {
                         if (controller.dataState.value == DataState.loading) {
                           return const Center(
-                              child: CircularProgressIndicator());
+                              child: CircularProgressIndicator(
+                                  color: AppColors.navi));
                         } else {
                           return controller.searchQuery.value.isNotEmpty
                               ? _buildSearchResultsView(controller)
@@ -89,7 +91,8 @@ class MenuOrderPage extends StatelessWidget {
               unloadedTabs.map((tab) => controller.loadCategoryProducts(tab))),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(
+                  child: CircularProgressIndicator(color: AppColors.navi));
             }
             loadedItems =
                 controller.itemsForCategory.values.expand((i) => i).toList();
@@ -166,7 +169,8 @@ class MenuOrderPage extends StatelessWidget {
       children: controller.tabController.tabTitles.map((tab) {
         return Obx(() {
           if (!(controller.loadedCategories[tab] ?? false)) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+                child: CircularProgressIndicator(color: AppColors.navi));
           }
 
           List<MenuItem> items = controller.itemsForCategory[tab] ?? [];

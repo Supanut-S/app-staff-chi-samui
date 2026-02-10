@@ -1,20 +1,21 @@
 import 'dart:developer';
 
-import 'package:ThanvasuCafe_StaffOrder/controllers/checkout_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/config_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/counter_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/order_table_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/models/menu_detail_models.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/order_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/utils/price_formatter.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/pages/menu/remarks/order_detail_page.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/popups/member_info_popup.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/checkout_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/config_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/counter_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/order_table_controller.dart';
+import 'package:app_staff_order_khaothong_hill/models/menu_detail_models.dart';
+import 'package:app_staff_order_khaothong_hill/services/order_service.dart';
+import 'package:app_staff_order_khaothong_hill/utils/price_formatter.dart';
+import 'package:app_staff_order_khaothong_hill/views/pages/menu/remarks/order_detail_page.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/popups/member_info_popup.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/cart_order_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/custom_elevated_button_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/card/summary_item_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/menuitem/order_item_widget.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/cart_order_controller.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/custom_elevated_button_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/card/summary_item_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/menuitem/order_item_widget.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:collection/collection.dart';
 
@@ -27,6 +28,8 @@ class CartOrderPage extends StatelessWidget {
   final CheckoutController checkoutController =
       Get.put(CheckoutController(Get.find()));
   final CartController cartController = Get.find<CartController>();
+
+  CartOrderPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -748,7 +751,7 @@ class CartOrderPage extends StatelessWidget {
               ? Container(
                   color: Colors.black.withOpacity(0.3),
                   child: const Center(
-                    child: CircularProgressIndicator(),
+                    child: CircularProgressIndicator(color: AppColors.navi),
                   ),
                 )
               : const SizedBox.shrink(),

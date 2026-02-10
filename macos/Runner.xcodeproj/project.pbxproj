@@ -70,7 +70,7 @@
 		331C80D7294CF71000263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		333000ED22D3DE5D00554162 /* Warnings.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Warnings.xcconfig; sourceTree = "<group>"; };
 		335BBD1A22A9A15E00E9071D /* GeneratedPluginRegistrant.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GeneratedPluginRegistrant.swift; sourceTree = "<group>"; };
-		33CC10ED2044A3C60003C045 /* ThanvasuCafe_StaffOrder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ThanvasuCafe_StaffOrder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		33CC10ED2044A3C60003C045 /* app_staff_order_khaothong_hill.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = app_staff_order_khaothong_hill.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		33CC10F02044A3C60003C045 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		33CC10F22044A3C60003C045 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Runner/Assets.xcassets; sourceTree = "<group>"; };
 		33CC10F52044A3C60003C045 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/MainMenu.xib; sourceTree = "<group>"; };
@@ -147,7 +147,7 @@
 		33CC10EE2044A3C60003C045 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				33CC10ED2044A3C60003C045 /* ThanvasuCafe_StaffOrder.app */,
+				33CC10ED2044A3C60003C045 /* app_staff_order_khaothong_hill.app */,
 				331C80D5294CF71000263BE5 /* RunnerTests.xctest */,
 			);
 			name = Products;
@@ -252,7 +252,7 @@
 			);
 			name = Runner;
 			productName = Runner;
-			productReference = 33CC10ED2044A3C60003C045 /* ThanvasuCafe_StaffOrder.app */;
+			productReference = 33CC10ED2044A3C60003C045 /* app_staff_order_khaothong_hill.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -485,7 +485,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.mbkPosApp.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ThanvasuCafe_StaffOrder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ThanvasuCafe_StaffOrder";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/app_staff_order_khaothong_hill.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/app_staff_order_khaothong_hill";
 			};
 			name = Debug;
 		};
@@ -500,7 +500,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.mbkPosApp.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ThanvasuCafe_StaffOrder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ThanvasuCafe_StaffOrder";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/app_staff_order_khaothong_hill.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/app_staff_order_khaothong_hill";
 			};
 			name = Release;
 		};
@@ -515,7 +515,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.mbkPosApp.RunnerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ThanvasuCafe_StaffOrder.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ThanvasuCafe_StaffOrder";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/app_staff_order_khaothong_hill.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/app_staff_order_khaothong_hill";
 			};
 			name = Profile;
 		};

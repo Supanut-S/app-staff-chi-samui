@@ -1,4 +1,4 @@
-import 'package:ThanvasuCafe_StaffOrder/config/config.dart';
+import 'package:app_staff_order_khaothong_hill/config/config.dart';
 import 'package:get/get.dart';
 
 class LoginService extends GetConnect {

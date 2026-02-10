@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:ThanvasuCafe_StaffOrder/models/menu_detail_models.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/models/menu_detail_models.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -212,7 +212,7 @@ class _CustomCheckboxListTileState extends State<CustomCheckboxListTile> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Checkbox(
-                      activeColor: ThanvasuCafe_StaffOrderColors.darkRed,
+                      activeColor: AppColors.peach,
                       value: isSelected,
                       onChanged: option.catRemarkOption == 'N'
                           ? null

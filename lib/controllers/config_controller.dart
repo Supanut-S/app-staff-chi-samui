@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/config_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/config_service.dart';
 
 class ConfigController extends GetxController {
   final ConfigService _configService = Get.find<ConfigService>();

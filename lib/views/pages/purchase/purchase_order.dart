@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:intl/intl.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/item_list_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/language_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/notification_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/pages/purchase/detail/purchase_detail_page.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/card/payment_card_widget.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/item_list_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/language_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/notification_controller.dart';
+import 'package:app_staff_order_khaothong_hill/views/pages/purchase/detail/purchase_detail_page.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/card/payment_card_widget.dart';
+
+import '../../widgets/colors/thanvasuApp_colors.dart';
 
 class PurchaseOrderPage extends StatefulWidget {
   const PurchaseOrderPage({super.key});
@@ -96,15 +98,15 @@ class _PurchaseOrderPageState extends State<PurchaseOrderPage>
                         onChanged: (value) => setState(() {}),
                         decoration: InputDecoration(
                           hintText: 'search'.tr,
-                          prefixIcon: Icon(Icons.search),
+                          prefixIcon: const Icon(Icons.search),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(25.0),
-                            borderSide: BorderSide(
+                            borderSide: const BorderSide(
                               color: Colors.blue,
                               width: 1.0,
                             ),
                           ),
-                          contentPadding: EdgeInsets.symmetric(
+                          contentPadding: const EdgeInsets.symmetric(
                               vertical: 8.0, horizontal: 12.0),
                           isDense: true,
                         ),
@@ -145,8 +147,8 @@ class _OrderListTabState extends State<OrderListTab> {
 
     return Obx(() {
       if (itemlistController.isLoading.value) {
-        return Center(
-          child: CircularProgressIndicator(),
+        return const Center(
+          child: const CircularProgressIndicator(color: AppColors.navi),
         );
       }
 

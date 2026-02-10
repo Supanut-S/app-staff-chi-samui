@@ -1,4 +1,4 @@
-import 'package:ThanvasuCafe_StaffOrder/services/base_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/base_service.dart';
 import 'package:get/get.dart';
 
 class MenuOrderService extends BaseService {
@@ -22,10 +22,9 @@ class MenuOrderService extends BaseService {
     return response;
   }
 
-    Future<Response> getCategoryGroup(int id) async {
+  Future<Response> getCategoryGroup(int id) async {
     final url = 'category/group?id=$id';
     final response = await get(url);
     return response;
   }
-
 }

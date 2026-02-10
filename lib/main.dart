@@ -1,19 +1,19 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/counter_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/order_table_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/config_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/member_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/order_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/payment_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/rest_service.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/counter_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/order_table_controller.dart';
+import 'package:app_staff_order_khaothong_hill/services/config_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/member_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/order_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/payment_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/rest_service.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/config/app_translations.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/cart_order_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/notification_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/routes/app_routes.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/config/app_translations.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/cart_order_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/notification_controller.dart';
+import 'package:app_staff_order_khaothong_hill/routes/app_routes.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 import 'controllers/language_controller.dart';
 import 'firebase_options.dart';
 import 'views/pages/login/login_page.dart';
@@ -67,7 +67,7 @@ class MyApp extends StatelessWidget {
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(
               seedColor: Colors.transparent,
-              background: ThanvasuCafe_StaffOrderColors.light.shade50,
+              background: AppColors.light.shade50,
             ),
             useMaterial3: true,
             fontFamily:

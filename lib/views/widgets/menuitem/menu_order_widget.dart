@@ -1,15 +1,15 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/language_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/models/menu_detail_models.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/menu_order.dart';
-import 'package:ThanvasuCafe_StaffOrder/utils/price_formatter.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/language_controller.dart';
+import 'package:app_staff_order_khaothong_hill/models/menu_detail_models.dart';
+import 'package:app_staff_order_khaothong_hill/services/menu_order.dart';
+import 'package:app_staff_order_khaothong_hill/utils/price_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/cart_order_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/counter_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/models/menu_order_models.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/pages/menu/remarks/order_detail_page.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/quantity_button_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/cart_order_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/counter_controller.dart';
+import 'package:app_staff_order_khaothong_hill/models/menu_order_models.dart';
+import 'package:app_staff_order_khaothong_hill/views/pages/menu/remarks/order_detail_page.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/quantity_button_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 
 class OrderTabWidget extends StatelessWidget {
   final String? category;
@@ -17,7 +17,7 @@ class OrderTabWidget extends StatelessWidget {
   final CounterController controller;
   final Function(int) onChangeSelectedIndex;
 
-  OrderTabWidget({
+  const OrderTabWidget({
     Key? key,
     this.category,
     required this.items,
@@ -123,8 +123,7 @@ class OrderTabWidget extends StatelessWidget {
                                 }
                               },
                               hasDecoration: true,
-                              backgroundColor:
-                                  ThanvasuCafe_StaffOrderColors.orange.shade50,
+                              backgroundColor: AppColors.peach,
                               iconColor: Colors.white,
                             ),
                             Padding(
@@ -184,8 +183,7 @@ class OrderTabWidget extends StatelessWidget {
                                 }
                               },
                               hasDecoration: true,
-                              backgroundColor:
-                                  ThanvasuCafe_StaffOrderColors.orange.shade50,
+                              backgroundColor: AppColors.peach,
                               iconColor: Colors.white,
                             ),
                           ],

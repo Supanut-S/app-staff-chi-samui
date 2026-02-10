@@ -1,10 +1,10 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-import 'package:ThanvasuCafe_StaffOrder/services/order_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/config_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/rest_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/utils/image_processor.dart';
-import 'package:ThanvasuCafe_StaffOrder/utils/receipt_Image_generator_qrcode.dart';
+import 'package:app_staff_order_khaothong_hill/services/order_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/config_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/rest_service.dart';
+import 'package:app_staff_order_khaothong_hill/utils/image_processor.dart';
+import 'package:app_staff_order_khaothong_hill/utils/receipt_Image_generator_qrcode.dart';
 import 'package:esc_pos_printer/esc_pos_printer.dart';
 import 'package:esc_pos_utils/esc_pos_utils.dart';
 import 'package:flutter/material.dart';
@@ -153,7 +153,8 @@ class QRCodeController extends GetxController {
         restData['RestNameTH'] ?? '',
       );
 
-      final ByteData? byteData = await qrReceiptImage.toByteData(format: ui.ImageByteFormat.png);
+      final ByteData? byteData =
+          await qrReceiptImage.toByteData(format: ui.ImageByteFormat.png);
       if (byteData == null) {
         throw Exception('Failed to convert QR receipt image to bytes');
       }
@@ -221,14 +222,16 @@ class QRCodeController extends GetxController {
     }
   }
 
-  Future<void> _printReceiptContent(NetworkPrinter printer, Uint8List imageBytes) async {
+  Future<void> _printReceiptContent(
+      NetworkPrinter printer, Uint8List imageBytes) async {
     final img.Image? image = img.decodeImage(imageBytes);
     if (image != null) {
       await _printWithRetry(printer, () => printer.image(image));
     }
   }
 
-  Future<bool> _printWithRetry(NetworkPrinter printer, Function printFunction, {int maxRetries = 3}) async {
+  Future<bool> _printWithRetry(NetworkPrinter printer, Function printFunction,
+      {int maxRetries = 3}) async {
     int retries = 0;
     while (retries < maxRetries) {
       try {
@@ -247,15 +250,18 @@ class QRCodeController extends GetxController {
     return false;
   }
 
-  Future<void> _printLogo(NetworkPrinter printer, String logoUrl, PaperSize paper) async {
+  Future<void> _printLogo(
+      NetworkPrinter printer, String logoUrl, PaperSize paper) async {
     try {
       final logoResponse = await http.get(Uri.parse(logoUrl));
       if (logoResponse.statusCode == 200) {
         final Uint8List logoBytes = logoResponse.bodyBytes;
         final img.Image? logoImage = img.decodeImage(logoBytes);
         if (logoImage != null) {
-          final img.Image croppedLogo = ImageProcessor.cropWhiteSpace(logoImage);
-          final img.Image resizedLogo = img.copyResize(croppedLogo, width: paper.width ~/ 3);
+          final img.Image croppedLogo =
+              ImageProcessor.cropWhiteSpace(logoImage);
+          final img.Image resizedLogo =
+              img.copyResize(croppedLogo, width: paper.width ~/ 3);
           await _printWithRetry(printer, () => printer.image(resizedLogo));
           printer.feed(1);
         }

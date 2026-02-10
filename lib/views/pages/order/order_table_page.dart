@@ -1,11 +1,10 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/checkout_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/config_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/order_table_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/custom_elevated_button_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/popups/member_info_popup.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/checkout_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/config_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/order_table_controller.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/custom_elevated_button_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/popups/member_info_popup.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:intl/intl.dart';
@@ -69,9 +68,10 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
         },
         child: Obx(() {
           if (controller.isLoading.value) {
-            return Center(child: CircularProgressIndicator());
+            return const Center(
+                child: CircularProgressIndicator(color: AppColors.navi));
           }
-          final orderHeaderData = controller.orderHeaderData.value;
+          final orderHeaderData = controller.orderHeaderData;
           final serviceCharge =
               (orderHeaderData['ServiceCharge'] as num?)?.toDouble() ?? 0.0;
           final amountBFVAT =
@@ -97,7 +97,7 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
                           Expanded(
                             child: Text(
                               'menu_order'.tr,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -107,19 +107,19 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
                             width: 50,
                             child: Text(
                               'unit'.tr,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
                               textAlign: TextAlign.center,
                             ),
                           ),
-                          SizedBox(width: 16),
+                          const SizedBox(width: 16),
                           SizedBox(
                             width: 80,
                             child: Text(
                               'subtotal'.tr,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -129,8 +129,7 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
                         ],
                       ),
                       pinned: true,
-                      backgroundColor:
-                          ThanvasuCafe_StaffOrderColors.light.shade50,
+                      backgroundColor: AppColors.light.shade50,
                       elevation: 0,
                     ),
                     if (controller.orderItems.isNotEmpty)
@@ -154,7 +153,7 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
                         child: Center(
                           child: Text(
                             "none_orders".tr,
-                            style: TextStyle(fontSize: 18),
+                            style: const TextStyle(fontSize: 18),
                           ),
                         ),
                       ),
@@ -166,21 +165,21 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
                 child: Column(
                   children: [
                     _buildTotalRow('subtotal'.tr, '', orderAmount.toString()),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
                     _buildTotalRow('${'serviceCharge'.tr} 10%', '',
                         serviceCharge.toString()),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
                     _buildTotalRow('${'amountbeforevat'.tr} 7%', '',
                         amountBFVAT.toString()),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
                     _buildTotalRow(
                         '${'vat'.tr} 7%'.tr, '', priceFormat.format(vat)),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
                     _buildTotalRow(
                         'rounding'.tr, '', priceFormat.format(rounding)),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
                     _buildTotalRow('total'.tr, priceFormat.format(total)),
-                    SizedBox(height: 16),
+                    const SizedBox(height: 16),
                   ],
                 ),
               ),
@@ -209,7 +208,7 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
                             style: const TextStyle(color: Colors.black),
                           ),
                           trailing: ConstrainedBox(
-                            constraints: BoxConstraints(maxWidth: 200),
+                            constraints: const BoxConstraints(maxWidth: 200),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -231,8 +230,8 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
                                     maxLines: 1,
                                   ),
                                 ),
-                                SizedBox(width: 8),
-                                Icon(Icons.navigate_next),
+                                const SizedBox(width: 8),
+                                const Icon(Icons.navigate_next),
                               ],
                             ),
                           ),
@@ -295,7 +294,7 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
                               ),
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 5,
                           ),
                           Expanded(
@@ -329,7 +328,7 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
                           ),
                         ],
                       )
-                    : SizedBox.shrink();
+                    : const SizedBox.shrink();
               }),
             ],
           );
@@ -356,7 +355,8 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(mainName, style: TextStyle(fontWeight: FontWeight.bold)),
+                Text(mainName,
+                    style: const TextStyle(fontWeight: FontWeight.bold)),
                 if (additionalInfo.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(left: 16.0, top: 4.0),
@@ -372,7 +372,7 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
               textAlign: TextAlign.center,
             ),
           ),
-          SizedBox(width: 16),
+          const SizedBox(width: 16),
           SizedBox(
             width: 80,
             child: Text(

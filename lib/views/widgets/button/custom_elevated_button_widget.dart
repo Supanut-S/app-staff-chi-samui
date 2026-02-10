@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 
 class CustomElevatedButton extends StatelessWidget {
   final String text;
@@ -32,11 +32,11 @@ class CustomElevatedButton extends StatelessWidget {
     } else if (textLower == 'prepare_order'.tr) {
       return Colors.yellow.shade700;
     } else if (textLower == 'succeed_order'.tr) {
-      return ThanvasuCafe_StaffOrderColors.green.shade50;
+      return AppColors.green.shade50;
     } else if (textLower == 'cancel_order'.tr) {
       return Colors.red.shade700;
     } else {
-      return backgroundColor ?? ThanvasuCafe_StaffOrderColors.orange.shade100;
+      return backgroundColor ?? AppColors.orange.shade100;
     }
   }
 

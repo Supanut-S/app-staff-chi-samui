@@ -1,12 +1,12 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/checkout_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/utils/price_formatter.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/pages/payment/check_out_page.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/checkout_controller.dart';
+import 'package:app_staff_order_khaothong_hill/utils/price_formatter.dart';
+import 'package:app_staff_order_khaothong_hill/views/pages/payment/check_out_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/cart_order_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/appbar/appbar_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/button_payment_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/custom_elevated_button_widget.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/cart_order_controller.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/appbar/appbar_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/button_payment_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/custom_elevated_button_widget.dart';
 import 'package:get_storage/get_storage.dart';
 
 class SelectPaymentPage extends StatefulWidget {

@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:flutter/widgets.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/shop_zone_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/shop_zone_service.dart';
 
 class MenuItemController extends GetxController {
   final ShopZoneService shopZoneService = Get.put(ShopZoneService());

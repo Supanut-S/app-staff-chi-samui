@@ -1,5 +1,5 @@
-import 'package:ThanvasuCafe_StaffOrder/services/member_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/order_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/member_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/order_service.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 

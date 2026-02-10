@@ -5,7 +5,7 @@ class CustomTableWidget extends StatelessWidget {
   final List<String> headers;
   final double dividerThickness;
 
-  CustomTableWidget({
+  const CustomTableWidget({
     Key? key,
     required this.data,
     required this.headers,
@@ -19,7 +19,7 @@ class CustomTableWidget extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             color: Colors.blueGrey[50], // Header background color
-            borderRadius: BorderRadius.only(
+            borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(8.0),
               topRight: Radius.circular(8.0),
             ),

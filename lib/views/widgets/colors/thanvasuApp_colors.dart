@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class ThanvasuCafe_StaffOrderColors {
-  ThanvasuCafe_StaffOrderColors._();
+class AppColors {
+  AppColors._();
 
   static const MaterialColor gold = MaterialColor(
     _goldPrimaryValue,
@@ -65,4 +65,7 @@ class ThanvasuCafe_StaffOrderColors {
     50: Color(_greenPrimaryValue),
   });
   static const int _greenPrimaryValue = 0xFF88d049;
+
+  static const Color peach = Color(0xffeca881);
+  static const Color navi = Color(0xff1e4169);
 }

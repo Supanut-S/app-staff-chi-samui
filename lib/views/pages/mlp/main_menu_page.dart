@@ -1,20 +1,20 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/cart_order_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/config_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/item_list_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/language_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/menu_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/order_table_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/data/purchase_order_mock_data.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/pages/order/order_table_page.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/cart_order_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/config_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/item_list_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/language_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/menu_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/order_table_controller.dart';
+import 'package:app_staff_order_khaothong_hill/data/purchase_order_mock_data.dart';
+import 'package:app_staff_order_khaothong_hill/views/pages/order/order_table_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/notification_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/pages/cart/cart_order_page.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/pages/menu/menu_order_page.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/pages/purchase/purchase_order.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/pages/summary/summary_page.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/appbar/appbar_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/navbar/bottom_navigation_widget.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/notification_controller.dart';
+import 'package:app_staff_order_khaothong_hill/views/pages/cart/cart_order_page.dart';
+import 'package:app_staff_order_khaothong_hill/views/pages/menu/menu_order_page.dart';
+import 'package:app_staff_order_khaothong_hill/views/pages/purchase/purchase_order.dart';
+import 'package:app_staff_order_khaothong_hill/views/pages/summary/summary_page.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/appbar/appbar_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/navbar/bottom_navigation_widget.dart';
 import 'package:get_storage/get_storage.dart';
 
 class MainMenuPage extends StatefulWidget {
@@ -328,7 +328,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
         if (_tableCount > 1) {
           return const OrdertableDetailPage();
         } else if (showPurchaseOrderTab) {
-          return PurchaseOrderPage();
+          return const PurchaseOrderPage();
         } else if (showSummaryTab) {
           return SummaryPage(
             storeName: Get.arguments['storeName'],
@@ -339,7 +339,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
         }
       case 3:
         if (_tableCount > 1 && showPurchaseOrderTab) {
-          return PurchaseOrderPage();
+          return const PurchaseOrderPage();
         } else if (showSummaryTab) {
           return SummaryPage(
             storeName: Get.arguments['storeName'],

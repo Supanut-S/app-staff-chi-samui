@@ -14,21 +14,21 @@
 //     return Uri.parse(baseUrl).resolveUri(Uri.parse(endpoint));
 //   }
 // }
-import 'package:ThanvasuCafe_StaffOrder/controllers/config_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/base_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/config_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/member_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/order_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/payment_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/rest_service.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/config_controller.dart';
+import 'package:app_staff_order_khaothong_hill/services/base_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/config_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/member_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/order_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/payment_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/rest_service.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 class ApiConfig {
   static final RxString _baseUrlRx = RxString(DEFAULT_BASE_URL);
 
-  static const String DEFAULT_BASE_URL =
-      'https://api-thanvasucafe-qrorder.thanvasupos.com/api/v1/';
+  static const String DEFAULT_BASE_URL = "http://10.10.0.250:8103/api/v1/";
+  // 'https://api-thanvasucafe-qrorder.thanvasupos.com/api/v1/';
 
   static String get baseUrl {
     final storage = GetStorage();

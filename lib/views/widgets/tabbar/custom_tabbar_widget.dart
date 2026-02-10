@@ -1,7 +1,7 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/language_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/product_menu_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/tabbar_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/language_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/product_menu_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/tabbar_controller.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -101,10 +101,10 @@ class _CustomTabBarWidgetState extends State<CustomTabBarWidget> {
                           ),
                         );
                       }).toList(),
-                      indicator: UnderlineTabIndicator(
+                      indicator: const UnderlineTabIndicator(
                         borderSide: BorderSide(
                           width: 3,
-                          color: ThanvasuCafe_StaffOrderColors.darkRed.shade50,
+                          color: AppColors.peach,
                         ),
                         insets: EdgeInsets.zero,
                       ),
@@ -155,15 +155,13 @@ class _CustomTabBarWidgetState extends State<CustomTabBarWidget> {
                                         final isSelected =
                                             selectedCategory == title;
                                         final backgroundColor = isSelected
-                                            ? ThanvasuCafe_StaffOrderColors
-                                                .darkRed.shade50
+                                            ? AppColors.darkRed.shade50
                                             : Colors.transparent;
                                         final textColor = isSelected
                                             ? Colors.white
                                             : Colors.black87;
                                         final borderColor = isSelected
-                                            ? ThanvasuCafe_StaffOrderColors
-                                                .darkRed.shade50
+                                            ? AppColors.darkRed.shade50
                                             : Colors.grey.shade300;
 
                                         return InkWell(
@@ -256,15 +254,11 @@ class _CustomTabBarWidgetState extends State<CustomTabBarWidget> {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         margin: const EdgeInsets.only(left: 8),
         decoration: BoxDecoration(
-          color: isSelected
-              ? ThanvasuCafe_StaffOrderColors.darkRed.shade50
-              : Colors.transparent,
+          color: isSelected ? AppColors.peach : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected
-                ? ThanvasuCafe_StaffOrderColors.darkRed.shade50
-                : Colors.grey.shade300,
-            width: isSelected ? 2 : 1,
+            color: isSelected ? AppColors.peach : Colors.grey,
+            width: isSelected ? 2 : 1.5,
           ),
         ),
         child: Text(

@@ -1,12 +1,12 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/item_list_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/report_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/item_list_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/report_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/calenda/date_rangs_picker_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/card/info_card_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/menuitem/image_text_item_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/table/table_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/calenda/date_rangs_picker_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/card/info_card_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/menuitem/image_text_item_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/table/table_widget.dart';
 
 import 'package:intl/intl.dart';
 
@@ -59,7 +59,7 @@ class _SummaryPageState extends State<SummaryPage> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Center(
-                  child: CircularProgressIndicator(),
+                  child: CircularProgressIndicator(color: AppColors.navi),
                 )
               ],
             );
@@ -71,10 +71,9 @@ class _SummaryPageState extends State<SummaryPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ImageTextItemWidget(
-                      imagePath: 'assets/images/thanvasu_logo.png',
-                      title: widget.storeName.toString(),
-                      fontWeight: FontWeight.w600,
-                    ),
+                        imagePath: 'assets/images/thanvasu_logo.png',
+                        title: widget.storeName.toString(),
+                        fontWeight: FontWeight.w600),
                     const SizedBox(height: 15),
                     Text(
                         'วันที่: ${DateFormat('dd/MM/yyyy').format(DateTime.now())}'),
@@ -199,9 +198,7 @@ class _SummaryPageState extends State<SummaryPage> {
                                     reportController.clearData();
                                   },
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor:
-                                        ThanvasuCafe_StaffOrderColors
-                                            .orange.shade100,
+                                    backgroundColor: AppColors.orange.shade100,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(8.0),
                                     ),
@@ -222,9 +219,7 @@ class _SummaryPageState extends State<SummaryPage> {
                                     reportController.fetchReportData();
                                   },
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor:
-                                        ThanvasuCafe_StaffOrderColors
-                                            .orange.shade100,
+                                    backgroundColor: AppColors.orange.shade100,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(8.0),
                                     ),

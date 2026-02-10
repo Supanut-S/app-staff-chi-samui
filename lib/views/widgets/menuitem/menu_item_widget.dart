@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 
 class MenuItemWidget extends StatelessWidget {
   final String title;
@@ -25,7 +25,7 @@ class MenuItemWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(8.0),
             boxShadow: [
               BoxShadow(
-                color: ThanvasuCafe_StaffOrderColors.darkblue.shade50,
+                color: AppColors.darkblue.shade50,
                 blurRadius: 3.0,
                 offset: const Offset(0, 1),
               ),
@@ -56,7 +56,7 @@ class MenuItemWidget extends StatelessWidget {
               ),
               Icon(
                 Icons.chevron_right_rounded,
-                color: ThanvasuCafe_StaffOrderColors.darkblue.shade100,
+                color: AppColors.darkblue.shade100,
                 size: 24,
               ),
             ],

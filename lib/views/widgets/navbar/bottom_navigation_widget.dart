@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 
 class CustomBottomNavigationBar extends StatelessWidget {
   final int selectedIndex;
@@ -29,9 +29,8 @@ class CustomBottomNavigationBar extends StatelessWidget {
       backgroundColor: backgroundColor ?? Colors.white,
       items: items,
       currentIndex: selectedIndex,
-      selectedItemColor:
-          selectedItemColor ?? ThanvasuCafe_StaffOrderColors.darkRed.shade50,
-      unselectedItemColor: unselectedItemColor ?? Colors.grey,
+      selectedItemColor: selectedItemColor ?? AppColors.navi,
+      unselectedItemColor: unselectedItemColor ?? Colors.grey.shade600,
       onTap: onItemTapped,
     );
   }

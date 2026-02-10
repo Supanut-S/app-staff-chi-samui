@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart'; // For localization
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart'; // For localization
 
 class CustomDateRangePicker extends StatefulWidget {
   final Function(DateTime?, DateTime?)? onDateRangeSelected;
@@ -37,8 +37,8 @@ class _CustomDateRangePickerState extends State<CustomDateRangePicker> {
       builder: (BuildContext context) {
         return Theme(
           data: ThemeData.light().copyWith(
-            colorScheme: ColorScheme.light(
-              primary: ThanvasuCafe_StaffOrderColors.darkRed.shade50,
+            colorScheme: const ColorScheme.light(
+              primary: AppColors.peach,
               onPrimary: Colors.white,
               onSurface: Colors.black,
             ),
@@ -77,8 +77,8 @@ class _CustomDateRangePickerState extends State<CustomDateRangePicker> {
       builder: (BuildContext context) {
         return Theme(
           data: ThemeData.light().copyWith(
-            colorScheme: ColorScheme.light(
-              primary: ThanvasuCafe_StaffOrderColors.darkRed.shade50,
+            colorScheme: const ColorScheme.light(
+              primary: AppColors.peach,
               onPrimary: Colors.white,
               onSurface: Colors.black,
             ),

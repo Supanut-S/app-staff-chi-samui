@@ -1,10 +1,10 @@
 import 'dart:developer';
 
-import 'package:ThanvasuCafe_StaffOrder/controllers/counter_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/language_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/tabbar_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/models/menu_order_models.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/menu_order.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/counter_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/language_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/tabbar_controller.dart';
+import 'package:app_staff_order_khaothong_hill/models/menu_order_models.dart';
+import 'package:app_staff_order_khaothong_hill/services/menu_order.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

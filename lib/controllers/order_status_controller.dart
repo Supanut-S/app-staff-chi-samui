@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/payment_service.dart';
+import 'package:app_staff_order_khaothong_hill/services/payment_service.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/item_list_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/item_list_controller.dart';
 
 class OrderStatusController extends GetxController {
   final PaymentService _paymentService = Get.find<PaymentService>();

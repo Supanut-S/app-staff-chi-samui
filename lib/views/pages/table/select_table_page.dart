@@ -1,15 +1,16 @@
 import 'dart:async';
-import 'package:ThanvasuCafe_StaffOrder/controllers/cart_order_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/services/order_service.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/appbar/appbar_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/button_payment_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/popups/customer_count_dialog.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/search/search_widgets.dart';
+import 'dart:developer';
+import 'package:app_staff_order_khaothong_hill/controllers/cart_order_controller.dart';
+import 'package:app_staff_order_khaothong_hill/services/order_service.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/appbar/appbar_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/button_payment_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/popups/customer_count_dialog.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/search/search_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/menu_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/menu_controller.dart';
 
 class SelectTablePage extends StatefulWidget {
   const SelectTablePage({super.key});
@@ -63,21 +64,21 @@ class _SelectTablePageState extends State<SelectTablePage> {
         setState(() => _isLoading = false);
       });
 
-      _timer = Timer.periodic(Duration(seconds: 3), (timer) {
+      _timer = Timer.periodic(const Duration(seconds: 3), (timer) {
         loadTableData().then((_) {
           _prepareViewCaches();
-          if (mounted) setState(() {});
+          // if (mounted) setState(() {});
         });
       });
     } else {
-      print('Error: zoneId is null. Unable to load table data.');
+      log('Error: zoneId is null. Unable to load table data.');
     }
   }
 
   Future<void> loadTableData() async {
     if (!mounted) return;
     if (zoneId == null) {
-      print('Error: zoneId is null');
+      log('Error: zoneId is null');
       return;
     }
 
@@ -134,15 +135,14 @@ class _SelectTablePageState extends State<SelectTablePage> {
             });
           }
         } else {
-          print('Error: Invalid response format');
-          print('Response body: $tableResponseBody');
+          log('Error: Invalid response format');
+          log('Response body: $tableResponseBody');
         }
       } else {
-        print(
-            'Error: Invalid response status code: ${tableResponse.status.code}');
+        log('Error: Invalid response status code: ${tableResponse.status.code}');
       }
     } catch (e) {
-      print('Error fetching table data: $e');
+      log('Error fetching table data: $e');
     }
   }
 
@@ -310,11 +310,8 @@ class _SelectTablePageState extends State<SelectTablePage> {
 
   Widget _buildGridView(List<Map<String, dynamic>> tables) {
     return GridView.builder(
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4,
-        mainAxisSpacing: 10.0,
-        crossAxisSpacing: 10.0,
-      ),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 4, mainAxisSpacing: 10.0, crossAxisSpacing: 10.0),
       itemCount: tables.length,
       padding: const EdgeInsets.all(16.0),
       itemBuilder: (context, index) {
@@ -363,7 +360,7 @@ class _SelectTablePageState extends State<SelectTablePage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8.0),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
             color: Colors.black12,
             blurRadius: 5.0,
@@ -376,7 +373,7 @@ class _SelectTablePageState extends State<SelectTablePage> {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(8.0),
           child: InteractiveViewer(
-            boundaryMargin: EdgeInsets.all(200.0),
+            boundaryMargin: const EdgeInsets.all(200.0),
             minScale: 0.2,
             maxScale: 5.0,
             constrained: false,
@@ -404,9 +401,8 @@ class _SelectTablePageState extends State<SelectTablePage> {
                     if (tableCountOrder > 0 && tablePrintBill == 3) {
                       tableBorder = Border.all(color: Colors.red, width: 2);
                     } else if (tableCountOrder > 0 && tablePrintBill == 2) {
-                      tableBorder = Border.all(
-                          color: ThanvasuCafe_StaffOrderColors.blue.shade100,
-                          width: 2);
+                      tableBorder =
+                          Border.all(color: AppColors.blue.shade100, width: 2);
                     } else if (tableCountOrder > 0 && tablePrintBill == 1) {
                       tableBorder = Border.all(color: Colors.orange, width: 2);
                     } else if (tableCountOrder > 0) {
@@ -454,7 +450,7 @@ class _SelectTablePageState extends State<SelectTablePage> {
       imagePath = 'assets/images/$tableImg.png';
     }
 
-    TextStyle textStyle = TextStyle(
+    TextStyle textStyle = const TextStyle(
       color: Colors.black,
       fontWeight: FontWeight.bold,
       fontSize: 14,
@@ -519,7 +515,7 @@ class _SelectTablePageState extends State<SelectTablePage> {
         FocusScope.of(context).unfocus();
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFFF2F2F2),
+        // backgroundColor: const Color(0xFFF5F5F5),
         appBar: CustomAppBar(
           title: 'select_table'.tr,
           showBackButton: showBackButton ?? true,
@@ -566,13 +562,14 @@ class _SelectTablePageState extends State<SelectTablePage> {
                       ),
                       label: Text(
                         isPositionMode ? 'list_view'.tr : 'map_view'.tr,
-                        style: TextStyle(color: Colors.white, fontSize: 14),
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 14),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
+                        backgroundColor: AppColors.navi,
                         foregroundColor: Colors.white,
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 8),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -584,7 +581,8 @@ class _SelectTablePageState extends State<SelectTablePage> {
             ),
             Expanded(
               child: _isLoading
-                  ? Center(child: CircularProgressIndicator())
+                  ? const Center(
+                      child: CircularProgressIndicator(color: AppColors.navi))
                   : Center(
                       child: Container(
                         margin: const EdgeInsets.symmetric(horizontal: 16.0),

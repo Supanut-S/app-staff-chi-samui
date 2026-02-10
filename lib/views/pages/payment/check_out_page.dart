@@ -1,8 +1,9 @@
-import 'package:ThanvasuCafe_StaffOrder/controllers/cart_order_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/controllers/checkout_controller.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/appbar/appbar_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/button/custom_elevated_button_widget.dart';
-import 'package:ThanvasuCafe_StaffOrder/utils/price_formatter.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/cart_order_controller.dart';
+import 'package:app_staff_order_khaothong_hill/controllers/checkout_controller.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/appbar/appbar_widget.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/button/custom_elevated_button_widget.dart';
+import 'package:app_staff_order_khaothong_hill/utils/price_formatter.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -67,10 +68,10 @@ class _CheckOutPageState extends State<CheckOutPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
                       Text('total'.tr,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontWeight: FontWeight.w500, fontSize: 16)),
                       Text('฿$formattedTotalAmount',
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontWeight: FontWeight.w700, fontSize: 20)),
                     ],
                   ),
@@ -82,13 +83,13 @@ class _CheckOutPageState extends State<CheckOutPage> {
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: Text('amount_received'.tr,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontWeight: FontWeight.w700, fontSize: 20)),
                     ),
                   ),
                   Expanded(
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 20),
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Column(
                         children: [
                           SizedBox(
@@ -111,24 +112,24 @@ class _CheckOutPageState extends State<CheckOutPage> {
                                   borderSide: BorderSide(
                                       color: Colors.grey[300]!, width: 1.0),
                                 ),
-                                contentPadding: EdgeInsets.symmetric(
+                                contentPadding: const EdgeInsets.symmetric(
                                     vertical: 8, horizontal: 12),
                               ),
                             ),
                           ),
-                          SizedBox(height: 16),
+                          const SizedBox(height: 16),
                           Divider(color: Colors.grey[400]),
-                          SizedBox(height: 16),
+                          const SizedBox(height: 16),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text('amount_to_be_changed'.tr,
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       fontWeight: FontWeight.w700,
                                       fontSize: 20)),
                               Text(
                                 formattedChangeAmount,
-                                style: TextStyle(
+                                style: const TextStyle(
                                     fontWeight: FontWeight.w700, fontSize: 22),
                               ),
                             ],
@@ -213,7 +214,9 @@ class _CheckOutPageState extends State<CheckOutPage> {
             () => _checkoutController.isLoading
                 ? Container(
                     color: Colors.black.withOpacity(0.3),
-                    child: Center(child: CircularProgressIndicator()),
+                    child: const Center(
+                        child:
+                            CircularProgressIndicator(color: AppColors.navi)),
                   )
                 : Container(),
           ),

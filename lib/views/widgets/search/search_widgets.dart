@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ThanvasuCafe_StaffOrder/views/widgets/colors/thanvasuApp_colors.dart';
+import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 
 class SearchTextField extends StatefulWidget {
   final TextEditingController controller;
@@ -65,31 +65,31 @@ class _SearchTextFieldState extends State<SearchTextField> {
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(30.0),
               borderSide: BorderSide(
-                color: ThanvasuCafe_StaffOrderColors.darkblue.shade50,
+                color: AppColors.darkblue.shade50,
               ),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(30.0),
               borderSide: BorderSide(
-                color: ThanvasuCafe_StaffOrderColors.darkblue.shade50,
+                color: AppColors.darkblue.shade50,
               ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(30.0),
               borderSide: BorderSide(
-                color: ThanvasuCafe_StaffOrderColors.darkblue.shade50,
+                color: AppColors.darkblue.shade50,
               ),
             ),
             prefixIcon: Icon(
               Icons.search,
-              color: ThanvasuCafe_StaffOrderColors.darkblue.shade50,
+              color: AppColors.darkblue.shade50,
               size: 20.0,
             ),
             suffixIcon: _showClearIcon
                 ? IconButton(
                     icon: Icon(
                       Icons.clear,
-                      color: ThanvasuCafe_StaffOrderColors.darkblue.shade50,
+                      color: AppColors.darkblue.shade50,
                       size: 20.0,
                     ),
                     onPressed: () {
