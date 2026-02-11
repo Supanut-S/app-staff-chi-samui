@@ -464,16 +464,16 @@ class CartOrderPage extends StatelessWidget {
                                     )),
                                 if (serviceChargeEnabled)
                                   Obx(() => SummaryItem(
-                                        title: '${'serviceCharge'.tr} 10%',
+                                        title: '${'serviceCharge'.tr} 5%',
                                         value: PriceFormatter.format(
-                                            cartController.subtotal * 0.1),
+                                            cartController.subtotal * 0.05),
                                       )),
                                 Obx(() {
                                   double amountBeforeVat =
                                       cartController.subtotal;
                                   if (serviceChargeEnabled) {
                                     amountBeforeVat +=
-                                        cartController.subtotal * 0.1;
+                                        cartController.subtotal * 0.05;
                                   }
                                   return SummaryItem(
                                     title: 'amountbeforevat'.tr,
@@ -487,7 +487,7 @@ class CartOrderPage extends StatelessWidget {
                                         cartController.subtotal;
                                     if (serviceChargeEnabled) {
                                       amountBeforeVat +=
-                                          cartController.subtotal * 0.1;
+                                          cartController.subtotal * 0.05;
                                     }
                                     return SummaryItem(
                                       title: '${'vat'.tr} 7%',
@@ -500,7 +500,7 @@ class CartOrderPage extends StatelessWidget {
                                       cartController.subtotal;
                                   if (serviceChargeEnabled) {
                                     amountBeforeRounding +=
-                                        cartController.subtotal * 0.1;
+                                        cartController.subtotal * 0.05;
                                   }
                                   if (vatEnabled) {
                                     amountBeforeRounding +=
@@ -518,7 +518,7 @@ class CartOrderPage extends StatelessWidget {
                                 Obx(() {
                                   double total = cartController.subtotal;
                                   if (serviceChargeEnabled) {
-                                    total += cartController.subtotal * 0.1;
+                                    total += cartController.subtotal * 0.05;
                                   }
                                   if (vatEnabled) {
                                     total += total * 0.07;
@@ -708,7 +708,7 @@ class CartOrderPage extends StatelessWidget {
                               double vat = 0.0;
 
                               if (serviceChargeEnabled) {
-                                serviceCharge = subtotal * 0.1;
+                                serviceCharge = subtotal * 0.05;
                                 amountBFVAT += serviceCharge;
                               }
 

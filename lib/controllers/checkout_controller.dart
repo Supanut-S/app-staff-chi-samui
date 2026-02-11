@@ -101,7 +101,7 @@ class CheckoutController extends GetxController {
     double subtotal = cartController.subtotal;
 
     if (serviceChargeEnabled) {
-      serviceChargeAmount = subtotal * 0.1;
+      serviceChargeAmount = subtotal * 0.05;
     }
 
     double amountBeforeVat = subtotal + serviceChargeAmount;

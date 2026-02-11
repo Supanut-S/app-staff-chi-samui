@@ -187,7 +187,7 @@ class PurchaseDetailPage extends StatelessWidget {
                               purchaseController.subtotal),
                         ),
                         SummaryItem(
-                          title: '${'serviceCharge'.tr} 10%',
+                          title: '${'serviceCharge'.tr} 5%',
                           value: PriceFormatter.format(
                               purchaseController.serviceCharge.value),
                         ),

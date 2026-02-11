@@ -248,7 +248,7 @@ class _MainMenuPageState extends State<MainMenuPage> {
             final String showPurchaseOrderTab = configData?.firstWhereOrNull(
                     (config) =>
                         config['CF_Name'] ==
-                        "ST_FlagUI_Menu_Transaction")?['CF_VALUE'] ??
+                        "ST_FlagUI_Menu_Transaction")?['CF_Value'] ??
                 'Y';
 
             List<BottomNavigationBarItem> navItems = [

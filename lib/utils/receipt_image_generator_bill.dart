@@ -326,7 +326,7 @@ class ReceiptImageGenerator {
 
     textPainter
       ..text = TextSpan(
-        text: '${'serviceCharge'.tr} 10%:',
+        text: '${'serviceCharge'.tr} 5%:',
         style: TextStyle(fontSize: 25, color: textColor),
       )
       ..layout();

@@ -76,7 +76,7 @@ class CartController extends GetxController {
             (config) => config['CF_Name'] == "ST_FlagUI_Service",
             orElse: () => {'CF_Value': 'N'})['CF_Value'] ==
         'Y';
-    return showServiceCharge ? subtotal * 0.1 : 0;
+    return showServiceCharge ? subtotal * 0.05 : 0;
   }
 
   double get amountBeforeVat => subtotal + serviceCharge;

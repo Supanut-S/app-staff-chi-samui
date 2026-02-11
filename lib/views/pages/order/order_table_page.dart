@@ -166,7 +166,7 @@ class _OrdertableDetailPageState extends State<OrdertableDetailPage> {
                   children: [
                     _buildTotalRow('subtotal'.tr, '', orderAmount.toString()),
                     const SizedBox(height: 8),
-                    _buildTotalRow('${'serviceCharge'.tr} 10%', '',
+                    _buildTotalRow('${'serviceCharge'.tr} 5%', '',
                         serviceCharge.toString()),
                     const SizedBox(height: 8),
                     _buildTotalRow('${'amountbeforevat'.tr} 7%', '',
