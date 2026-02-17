@@ -18,6 +18,8 @@ import 'package:app_staff_order_khaothong_hill/views/widgets/navbar/bottom_navig
 import 'package:get_storage/get_storage.dart';
 
 class MainMenuPage extends StatefulWidget {
+  const MainMenuPage({super.key});
+
   @override
   _MainMenuPageState createState() => _MainMenuPageState();
 }
@@ -183,7 +185,6 @@ class _MainMenuPageState extends State<MainMenuPage> {
           List<dynamic> tableData = tableResponseBody['data'];
           final CartController cartController = Get.find<CartController>();
           cartController.clearCart();
-
           if (previousPage == 'select-store' ||
               previousPage == 'select-table') {
             Get.offNamed('/$previousPage', arguments: {

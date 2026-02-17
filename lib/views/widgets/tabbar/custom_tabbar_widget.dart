@@ -26,7 +26,7 @@ class _CustomTabBarWidgetState extends State<CustomTabBarWidget> {
       defaultTabController.addListener(() {
         if (!defaultTabController.indexIsChanging) {
           menuController.selectTabTitle.value =
-              tabController.tabTitles[defaultTabController.index];
+              tabController.tabTitles[defaultTabController.index].name;
           menuController
               .loadCategoryProducts(menuController.selectTabTitle.value);
         }
@@ -93,7 +93,10 @@ class _CustomTabBarWidgetState extends State<CustomTabBarWidget> {
                           height: 50,
                           child: Tab(
                             child: Center(
-                                child: Text(title.tr,
+                                child: Text(
+                                    languageController.isThaiLanguage()
+                                        ? title.nameTH ?? title.name
+                                        : title.nameEN ?? title.name,
                                     style: const TextStyle(fontSize: 14),
                                     textAlign: TextAlign.center,
                                     maxLines: 2,
@@ -208,7 +211,12 @@ class _CustomTabBarWidgetState extends State<CustomTabBarWidget> {
                                               ),
                                               child: Center(
                                                 child: Text(
-                                                  title,
+                                                  languageController
+                                                          .isThaiLanguage()
+                                                      ? title.nameTH ??
+                                                          title.name
+                                                      : title.nameEN ??
+                                                          title.name,
                                                   style: TextStyle(
                                                     color: textColor,
                                                     fontSize: 13,

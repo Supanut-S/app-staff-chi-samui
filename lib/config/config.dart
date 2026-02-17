@@ -27,8 +27,9 @@ import 'package:get_storage/get_storage.dart';
 class ApiConfig {
   static final RxString _baseUrlRx = RxString(DEFAULT_BASE_URL);
 
-  static const String DEFAULT_BASE_URL = "http://10.10.0.250:8103/api/v1/";
-  // 'https://api-thanvasucafe-qrorder.thanvasupos.com/api/v1/';
+  static const String DEFAULT_BASE_URL =
+      // "http://10.10.0.250:8103/api/v1/";
+      'https://api-thanvasucafe-qrorder.thanvasupos.com/api/v1/';
 
   static String get baseUrl {
     final storage = GetStorage();

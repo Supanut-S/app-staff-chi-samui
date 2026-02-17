@@ -13,25 +13,21 @@ class QRCodePage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           'generate_qr_code'.tr,
-          style: TextStyle(
-            color: Colors.white,
-          ),
+          style: const TextStyle(color: Colors.white),
         ),
-        backgroundColor: AppColors.peach,
-        iconTheme: IconThemeData(
-          color: Colors.white,
-        ),
+        backgroundColor: AppColors.navi,
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: RefreshIndicator(
         onRefresh: () => controller.fetchQRCodeData(),
         child: SingleChildScrollView(
-          physics: AlwaysScrollableScrollPhysics(),
-          child: Container(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: SizedBox(
             height: MediaQuery.of(context).size.height - 200,
             child: Center(
               child: Obx(() {
                 if (controller.isLoading.value) {
-                  return CircularProgressIndicator(color: AppColors.navi);
+                  return const CircularProgressIndicator(color: AppColors.navi);
                 } else if (controller.qrCodeData.value.isEmpty) {
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -40,14 +36,14 @@ class QRCodePage extends StatelessWidget {
                         'no_qr_code_data'.tr,
                         textAlign: TextAlign.center,
                       ),
-                      SizedBox(height: 20),
+                      const SizedBox(height: 20),
                       ElevatedButton(
                         onPressed: () => controller.generateQRCode(),
-                        child: Text('generate_qr'.tr),
                         style: ElevatedButton.styleFrom(
                           foregroundColor: Colors.white,
                           backgroundColor: AppColors.peach,
                         ),
+                        child: Text('generate_qr'.tr),
                       ),
                     ],
                   );
@@ -56,12 +52,9 @@ class QRCodePage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
-                        padding: EdgeInsets.all(20),
+                        padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          border: Border.all(
-                            color: AppColors.peach,
-                            width: 5,
-                          ),
+                          border: Border.all(color: AppColors.peach, width: 5),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: BarcodeWidget(
@@ -71,15 +64,15 @@ class QRCodePage extends StatelessWidget {
                           height: 200,
                         ),
                       ),
-                      SizedBox(height: 30),
+                      const SizedBox(height: 30),
                       Text('scan_qr_code'.tr),
-                      SizedBox(height: 30),
+                      const SizedBox(height: 30),
                       Obx(() => ElevatedButton.icon(
                             onPressed: controller.isPrintingQR.value
                                 ? null
                                 : () => controller.printQRCode(),
                             icon: controller.isPrintingQR.value
-                                ? SizedBox(
+                                ? const SizedBox(
                                     width: 20,
                                     height: 20,
                                     child: CircularProgressIndicator(
@@ -88,18 +81,18 @@ class QRCodePage extends StatelessWidget {
                                           Colors.white),
                                     ),
                                   )
-                                : Icon(Icons.print),
+                                : const Icon(Icons.print),
                             label: Text(controller.isPrintingQR.value
                                 ? 'printing'.tr
                                 : 'print_qr_code'.tr),
                             style: ElevatedButton.styleFrom(
                               foregroundColor: Colors.white,
                               backgroundColor: AppColors.peach,
-                              padding: EdgeInsets.symmetric(
+                              padding: const EdgeInsets.symmetric(
                                   horizontal: 30, vertical: 15),
                             ),
                           )),
-                      SizedBox(height: 20),
+                      const SizedBox(height: 20),
                     ],
                   );
                 }

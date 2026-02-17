@@ -1,4 +1,5 @@
 import 'package:app_staff_order_khaothong_hill/controllers/language_controller.dart';
+import 'package:app_staff_order_khaothong_hill/models/tab_model.dart';
 import 'package:app_staff_order_khaothong_hill/views/widgets/colors/thanvasuApp_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -81,14 +82,14 @@ class MenuOrderPage extends StatelessWidget {
       List<MenuItem> filteredItems =
           _filterItems(loadedItems, controller.searchQuery.value);
 
-      List<String> unloadedTabs = controller.tabController.tabTitles
-          .where((tab) => !controller.loadedCategories[tab]!)
+      List<TabModel> unloadedTabs = controller.tabController.tabTitles
+          .where((tab) => !(controller.loadedCategories[tab.name] ?? false))
           .toList();
 
       if (filteredItems.isEmpty && unloadedTabs.isNotEmpty) {
         return FutureBuilder(
-          future: Future.wait(
-              unloadedTabs.map((tab) => controller.loadCategoryProducts(tab))),
+          future: Future.wait(unloadedTabs
+              .map((tab) => controller.loadCategoryProducts(tab.name))),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
@@ -168,12 +169,12 @@ class MenuOrderPage extends StatelessWidget {
     return TabBarView(
       children: controller.tabController.tabTitles.map((tab) {
         return Obx(() {
-          if (!(controller.loadedCategories[tab] ?? false)) {
+          if (!(controller.loadedCategories[tab.name] ?? false)) {
             return const Center(
                 child: CircularProgressIndicator(color: AppColors.navi));
           }
 
-          List<MenuItem> items = controller.itemsForCategory[tab] ?? [];
+          List<MenuItem> items = controller.itemsForCategory[tab.name] ?? [];
           if (controller.selectedItem.value != null &&
               items.contains(controller.selectedItem.value)) {
             items = [controller.selectedItem.value!];
@@ -182,7 +183,9 @@ class MenuOrderPage extends StatelessWidget {
           return items.isEmpty
               ? Center(child: Text('no_cat_order'.tr))
               : OrderTabWidget(
-                  category: tab,
+                  category: languageController.isThaiLanguage()
+                      ? tab.nameTH ?? tab.name
+                      : tab.nameEN ?? tab.name,
                   items: items,
                   controller: controller.counterController,
                   onChangeSelectedIndex: onChangeSelectedIndex,

@@ -4,6 +4,7 @@ import 'package:app_staff_order_khaothong_hill/controllers/counter_controller.da
 import 'package:app_staff_order_khaothong_hill/controllers/language_controller.dart';
 import 'package:app_staff_order_khaothong_hill/controllers/tabbar_controller.dart';
 import 'package:app_staff_order_khaothong_hill/models/menu_order_models.dart';
+import 'package:app_staff_order_khaothong_hill/models/tab_model.dart';
 import 'package:app_staff_order_khaothong_hill/services/menu_order.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -61,11 +62,14 @@ class MenuOrderController extends GetxController {
     itemsForCategory.clear();
 
     if (group == null) {
-      final List<String> allTabTitles = allCategories
-          .map((category) => languageController.isThaiLanguage()
-              ? category['CatNameTH'].toString()
-              : category['CatName'].toString())
-          .toList();
+      final List<TabModel> allTabTitles = allCategories.map((category) {
+        return TabModel(
+          category['CatNameTH'].toString(),
+          category['CatNameEN'].toString(),
+          category['CatName'].toString(),
+        );
+      }).toList();
+
       _tabController.updateTabs(allTabTitles);
       loadedCategories.clear();
       for (var category in allCategories) {
@@ -73,7 +77,7 @@ class MenuOrderController extends GetxController {
       }
 
       if (allTabTitles.isNotEmpty) {
-        loadCategoryProducts(allTabTitles[0]);
+        loadCategoryProducts(allTabTitles[0].name);
       }
       return;
     }
@@ -82,10 +86,13 @@ class MenuOrderController extends GetxController {
         .where((category) => category['GroupCatId'] == group.groupCatId)
         .toList();
 
-    final List<String> tabTitles = filteredCategories
-        .map((category) => category['CatName'].toString())
-        .toList();
-
+    final List<TabModel> tabTitles = filteredCategories.map((category) {
+      return TabModel(
+        category['CatNameTH'].toString(),
+        category['CatNameEN'].toString(),
+        category['CatName'].toString(),
+      );
+    }).toList();
     if (tabTitles.isNotEmpty) {
       _tabController.updateTabs(tabTitles);
       loadedCategories.clear();
@@ -94,7 +101,7 @@ class MenuOrderController extends GetxController {
         loadedCategories[category['CatName'].toString()] = false;
       }
 
-      loadCategoryProducts(tabTitles[0]);
+      loadCategoryProducts(tabTitles[0].name);
     }
   }
 
