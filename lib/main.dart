@@ -63,7 +63,7 @@ class MyApp extends StatelessWidget {
           translations: appTranslations,
           getPages: AppRoutes.routes,
           locale: languageController.currentLocale.value,
-          fallbackLocale: const Locale('th', 'TH'),
+          fallbackLocale: const Locale('en', 'US'),
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(
               seedColor: Colors.transparent,

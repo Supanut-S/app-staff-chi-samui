@@ -101,8 +101,8 @@ class _SelectTablePageState extends State<SelectTablePage> {
                     double.tryParse(table['TablePointY']?.toString() ?? '0') ??
                         0;
 
-                final double posY = originalX;
-                final double posX = originalY;
+                final double posY = originalY;
+                final double posX = originalX;
 
                 final double sizeX =
                     double.tryParse(table['TableSizeX']?.toString() ?? '70') ??

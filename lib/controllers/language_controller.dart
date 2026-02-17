@@ -5,8 +5,8 @@ import 'package:get_storage/get_storage.dart';
 class LanguageController extends GetxController {
   final storage = GetStorage();
 
-  var currentLanguage = 'th_TH'.obs;
-  var currentLocale = Locale('th', 'TH').obs;
+  var currentLanguage = 'en_US'.obs;
+  var currentLocale = const Locale('en', 'US').obs;
 
   @override
   void onInit() {
@@ -20,13 +20,13 @@ class LanguageController extends GetxController {
       currentLanguage.value = savedLanguage;
       switch (savedLanguage) {
         case 'th_TH':
-          currentLocale.value = Locale('th', 'TH');
+          currentLocale.value = const Locale('th', 'TH');
           break;
         case 'en_US':
-          currentLocale.value = Locale('en', 'US');
+          currentLocale.value = const Locale('en', 'US');
           break;
         default:
-          currentLocale.value = Locale('th', 'TH');
+          currentLocale.value = const Locale('th', 'TH');
       }
       Get.updateLocale(currentLocale.value);
     }
@@ -37,13 +37,13 @@ class LanguageController extends GetxController {
 
     switch (languageCode) {
       case 'th_TH':
-        newLocale = Locale('th', 'TH');
+        newLocale = const Locale('th', 'TH');
         break;
       case 'en_US':
-        newLocale = Locale('en', 'US');
+        newLocale = const Locale('en', 'US');
         break;
       default:
-        newLocale = Locale('th', 'TH');
+        newLocale = const Locale('th', 'TH');
         languageCode = 'th_TH';
     }
 
