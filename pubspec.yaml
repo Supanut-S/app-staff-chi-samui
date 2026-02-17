@@ -1,0 +1,53 @@
+name: app_staff_chi_samui
+description: ThanvasuCafe StaffOrder
+publish_to: "none"
+version: 1.0.1+2
+
+environment:
+  sdk: ">=3.0.6 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.2
+  get: ^4.6.5
+  intl: ^0.18.0
+  change_app_package_name: ^1.1.0
+  firebase_core: ^2.27.0
+  get_storage: ^2.0.3
+  flutter_cors: ^1.1.0
+  collection: ^1.15.0
+  pdf: ^3.8.4
+  # printing: ^5.9.3
+  esc_pos_printer: ^4.1.0
+  esc_pos_utils: ^1.1.0
+  barcode_widget: ^2.0.3
+  charset_converter: ^2.1.0
+  path_provider: ^2.0.11
+
+  image: ^3.0.2
+  package_info_plus: ^4.2.0
+  http: ^0.13.5
+  qr: ^3.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/locales/en_US.json
+    - assets/locales/th_TH.json
+
+  fonts:
+    - family: Sukhumvit
+      fonts:
+        - asset: assets/fonts/SukhumvitSet-Bold.ttf
+        - asset: assets/fonts/SukhumvitSet-Light.ttf
+        - asset: assets/fonts/SukhumvitSet-Medium.ttf
+        - asset: assets/fonts/SukhumvitSet-SemiBold.ttf
+        - asset: assets/fonts/SukhumvitSet-Text.ttf
+        - asset: assets/fonts/SukhumvitSet-Thin.ttf
